@@ -26,6 +26,7 @@ The system separates client touchpoints from backend processing and persistence 
 ## Workflow Station
 
 ```mermaid
+```mermaid
 flowchart LR
     subgraph Clients["1. Intake & Touchpoints"]
         P["Patient Portal / Mobile"]
@@ -35,19 +36,19 @@ flowchart LR
 
     subgraph Edge["2. API & Auth Gate"]
         IAM["IBM Cloud IAM / App ID"]
-        API["REST / Node.js Express API<br/>(Code Engine / IKS)"]
+        API["REST / Node.js Express API - Code Engine / IKS"]
     end
 
     subgraph Orchestration["3. Workflow & AI Station"]
-        WO["watsonx Orchestrate /<br/>Workflow Rules"]
-        Triage["Risk & Triage Check<br/>(Threshold + ML)"]
-        Notify["Alerts & Reminders<br/>(Voice / SMS / Webhook)"]
+        WO["watsonx Orchestrate / Workflow Rules"]
+        Triage["Risk & Triage Check - Threshold + ML"]
+        Notify["Alerts & Reminders - Voice / SMS / Webhook"]
     end
 
     subgraph Storage["4. Data & Audit Layer"]
-        Cloudant["IBM Cloudant<br/>(Patient Docs & Logs)"]
-        COS["Cloud Object Storage<br/>(Reports / Audio)"]
-        ATR["Activity Tracker Event Routing<br/>& Cloud Logs"]
+        Cloudant["IBM Cloudant - Patient Docs & Logs"]
+        COS["Cloud Object Storage - Reports / Audio"]
+        ATR["Activity Tracker Event Routing & Cloud Logs"]
     end
 
     P --> IAM --> API
@@ -59,9 +60,6 @@ flowchart LR
     Triage --> Notify
     API --> ATR
     Cloudant --> D
-# Cloud-Based Healthcare and Patient Tracker System
-
-A cloud-native healthcare and patient tracking architecture designed on **IBM Cloud** to support patient intake, role-gated API access, triage/workflow orchestration, document and object storage, and auditability.
 
 ## Project Report
 
